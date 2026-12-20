@@ -26,6 +26,9 @@ from models import db, User, ProduceListing, Order, CATEGORIES, ORDER_STATUSES
 
 app = Flask(__name__)
 app.config.from_object(Config)
+if os.environ.get("BEHIND_PROXY") == "1":
+    from werkzeug.middleware.proxy_fix import ProxyFix
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 db.init_app(app)
 
 login_manager = LoginManager()
@@ -74,6 +77,9 @@ RATE_LIMIT_MAX = 5
 
 
 RESET_OTPS = {}
+# Showing the OTP on screen lets anyone reset any account's password, so it is
+# off unless debugging locally or DEMO_SHOW_OTP=1 is set on a throw-away demo.
+SHOW_DEMO_OTP = os.environ.get("DEMO_SHOW_OTP") == "1"
 OTP_EXPIRY_SECONDS = 300
 OTP_MAX_ATTEMPTS = 5
 
@@ -313,8 +319,13 @@ def forgot_password():
         log_event("OTP_GENERATED", f"email={email} delivery={'email' if sent else 'demo'}")
         if sent:
             flash("A 6-digit OTP has been sent to your email.", "success")
-        else:
+        elif app.debug or app.config.get("TESTING") or SHOW_DEMO_OTP:
+            # Local demo only: without SMTP the OTP is shown on screen.
             flash(f"Your 6-digit OTP is: {otp} (valid for 5 minutes).", "success")
+        else:
+            RESET_OTPS.pop(email, None)
+            flash("Password reset by email is not available right now. Please contact the administrator.", "danger")
+            return redirect(url_for("forgot_password"))
 
         return redirect(url_for("reset_password", email=email))
 

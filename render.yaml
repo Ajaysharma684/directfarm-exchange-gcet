@@ -1,0 +1,34 @@
+# Render Blueprint: New > Blueprint > pick this repo. Fill in the "sync: false" values in the dashboard.
+services:
+  - type: web
+    name: directfarm-exchange
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # init-db is safe to repeat (it only creates what is missing).
+    # ONE gunicorn worker on purpose: login rate-limits and reset OTPs are kept in memory.
+    startCommand: flask --app app.py init-db && gunicorn app:app --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT
+    healthCheckPath: /login
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: BEHIND_PROXY
+        value: "1"
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: MYSQL_SSL_CA
+        value: /etc/ssl/certs/ca-certificates.crt
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_PORT
+        value: "4000"
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: MYSQL_DB
+        value: farmer_market_db
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

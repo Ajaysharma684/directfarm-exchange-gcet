@@ -25,6 +25,8 @@ buyers order it directly. Three roles: **farmer**, **buyer**, **admin**.
 Demo accounts: admin@farmmarket.com / admin123, farmer@farmmarket.com / farmer123,
 buyer@farmmarket.com / buyer123 (change them before any real deployment).
 
+**Live hosting:** see [DEPLOY.md](DEPLOY.md) (Render + TiDB Cloud, free). GitHub Pages cannot run this Flask app.
+
 `schema.sql` is an optional hand-run copy of the same schema that `init-db` creates.
 
 ## Tests
