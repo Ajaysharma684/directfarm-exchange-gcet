@@ -1,0 +1,14 @@
+# secrets and local data
+.env
+*.log
+directfarm_audit.log
+# python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
