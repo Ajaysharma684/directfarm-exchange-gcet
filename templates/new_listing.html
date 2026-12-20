@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}New Listing{% endblock %}
+{% block content %}
+<div class="card form-card">
+    <h2>List Your Produce</h2>
+    <form method="POST">
+        <label>Crop Name</label>
+        <input type="text" name="crop_name" placeholder="e.g. Tomatoes" required>
+
+        <label>Category</label>
+        <select name="category" required>
+            <option value="">-- Select --</option>
+            {% for cat in categories %}
+            <option value="{{ cat }}">{{ cat }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Price per Unit (₹)</label>
+        <input type="number" step="0.01" name="price_per_unit" required>
+
+        <label>Unit</label>
+        <input type="text" name="unit" placeholder="kg, dozen, litre..." required>
+
+        <label>Quantity Available</label>
+        <input type="number" step="0.01" name="quantity_available" required>
+
+        <label>Locality</label>
+        <input type="text" name="locality" value="{{ default_locality or '' }}" required>
+
+        <button type="submit" class="btn btn-primary">Publish Listing</button>
+    </form>
+</div>
+{% endblock %}

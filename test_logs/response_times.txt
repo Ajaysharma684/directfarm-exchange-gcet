@@ -1,0 +1,7 @@
+seeded: users 201 listings 1000 orders 3000
+GET /listings  (all 1,000 active listings)              median    81.9 ms   p95   131.4 ms   (n=50)
+GET /listings?category=Vegetable&locality=sector 1      median    28.9 ms   p95    30.2 ms   (n=50)
+GET /listings/<id>  (listing detail)                    median     2.1 ms   p95     2.3 ms   (n=50)
+POST /listings/<id>  (place order, row lock + commit)   median     4.6 ms   p95     5.1 ms   (n=50)
+GET /dashboard  (admin, SQL aggregation, 3,000+ orders) median     6.0 ms   p95     6.3 ms   (n=50)
+GET /orders  (admin, 3,000+ orders rendered)            median   719.5 ms   p95   829.9 ms   (n=20)

@@ -1,0 +1,2300 @@
+============================= test session starts ==============================
+collecting ... collected 65 items
+
+tests/test_directfarm.py::test_TC01_register_farmer_valid PASSED         [  1%]
+tests/test_directfarm.py::test_TC02_register_duplicate_email PASSED      [  3%]
+tests/test_directfarm.py::test_TC03_register_missing_required_field[name] PASSED [  4%]
+tests/test_directfarm.py::test_TC03_register_missing_required_field[email] PASSED [  6%]
+tests/test_directfarm.py::test_TC03_register_missing_required_field[password] PASSED [  7%]
+tests/test_directfarm.py::test_TC03_register_missing_required_field[locality] FAILED [  9%]
+tests/test_directfarm.py::test_TC04_register_cannot_self_assign_admin PASSED [ 10%]
+tests/test_directfarm.py::test_TC05_login_valid_all_roles[fa@t.com-dashboard] PASSED [ 12%]
+tests/test_directfarm.py::test_TC05_login_valid_all_roles[ba@t.com-dashboard] PASSED [ 13%]
+tests/test_directfarm.py::test_TC05_login_valid_all_roles[admin@t.com-dashboard] PASSED [ 15%]
+tests/test_directfarm.py::test_TC06_login_invalid_password PASSED        [ 16%]
+tests/test_directfarm.py::test_TC07_protected_routes_need_login[/dashboard] PASSED [ 18%]
+tests/test_directfarm.py::test_TC07_protected_routes_need_login[/listings] PASSED [ 20%]
+tests/test_directfarm.py::test_TC07_protected_routes_need_login[/orders] PASSED [ 21%]
+tests/test_directfarm.py::test_TC07_protected_routes_need_login[/listings/new] PASSED [ 23%]
+tests/test_directfarm.py::test_TC08_buyer_cannot_open_farmer_routes PASSED [ 24%]
+tests/test_directfarm.py::test_TC09_farmer_and_admin_cannot_place_orders PASSED [ 26%]
+tests/test_directfarm.py::test_TC10_farmer_cannot_touch_other_farmers_listing PASSED [ 27%]
+tests/test_directfarm.py::test_TC11_order_visible_only_to_parties PASSED [ 29%]
+tests/test_directfarm.py::test_TC12_buyer_cannot_confirm_or_fulfil PASSED [ 30%]
+tests/test_directfarm.py::test_TC13_create_valid_listing PASSED          [ 32%]
+tests/test_directfarm.py::test_TC14_invalid_listing_rejected[bad0] FAILED [ 33%]
+tests/test_directfarm.py::test_TC14_invalid_listing_rejected[bad1] FAILED [ 35%]
+tests/test_directfarm.py::test_TC14_invalid_listing_rejected[bad2] FAILED [ 36%]
+tests/test_directfarm.py::test_TC14_invalid_listing_rejected[bad3] PASSED [ 38%]
+tests/test_directfarm.py::test_TC14_invalid_listing_rejected[bad4] FAILED [ 40%]
+tests/test_directfarm.py::test_TC14_invalid_listing_rejected[bad5] FAILED [ 41%]
+tests/test_directfarm.py::test_TC14_invalid_listing_rejected[bad6] PASSED [ 43%]
+tests/test_directfarm.py::test_TC14_invalid_listing_rejected[bad7] PASSED [ 44%]
+tests/test_directfarm.py::test_TC14_invalid_listing_rejected[bad8] FAILED [ 46%]
+tests/test_directfarm.py::test_TC15_edit_listing_updates_price_and_stock PASSED [ 47%]
+tests/test_directfarm.py::test_TC16_edit_listing_negative_rejected FAILED [ 49%]
+tests/test_directfarm.py::test_TC17_toggle_hides_listing_from_buyers PASSED [ 50%]
+tests/test_directfarm.py::test_TC18_filter_locality_and_category_case_insensitive PASSED [ 52%]
+tests/test_directfarm.py::test_TC19_blank_filters_show_all_active PASSED [ 53%]
+tests/test_directfarm.py::test_TC20_filter_no_match PASSED               [ 55%]
+tests/test_directfarm.py::test_TC21_valid_order_total_and_stock PASSED   [ 56%]
+tests/test_directfarm.py::test_TC22_order_exceeding_stock_rejected PASSED [ 58%]
+tests/test_directfarm.py::test_TC23_order_exact_remaining_stock_sells_out PASSED [ 60%]
+tests/test_directfarm.py::test_TC24_invalid_quantity_rejected[0] PASSED  [ 61%]
+tests/test_directfarm.py::test_TC24_invalid_quantity_rejected[-3] PASSED [ 63%]
+tests/test_directfarm.py::test_TC24_invalid_quantity_rejected[abc] PASSED [ 64%]
+tests/test_directfarm.py::test_TC24_invalid_quantity_rejected[nan] FAILED [ 66%]
+tests/test_directfarm.py::test_TC24_invalid_quantity_rejected[inf] PASSED [ 67%]
+tests/test_directfarm.py::test_TC24_invalid_quantity_rejected[] PASSED   [ 69%]
+tests/test_directfarm.py::test_TC25_cannot_order_inactive_listing FAILED [ 70%]
+tests/test_directfarm.py::test_TC26_order_total_rejected_if_overflows_column FAILED [ 72%]
+tests/test_directfarm.py::test_TC27_farmer_pending_confirmed_fulfilled PASSED [ 73%]
+tests/test_directfarm.py::test_TC28_invalid_transitions_blocked[path0] FAILED [ 75%]
+tests/test_directfarm.py::test_TC28_invalid_transitions_blocked[path1] FAILED [ 76%]
+tests/test_directfarm.py::test_TC28_invalid_transitions_blocked[path2] FAILED [ 78%]
+tests/test_directfarm.py::test_TC28_invalid_transitions_blocked[path3] FAILED [ 80%]
+tests/test_directfarm.py::test_TC29_farmer_cancel_restores_stock FAILED  [ 81%]
+tests/test_directfarm.py::test_TC30_buyer_can_cancel_own_pending_only FAILED [ 83%]
+tests/test_directfarm.py::test_TC31_cancelled_order_is_final_no_double_restore FAILED [ 84%]
+tests/test_directfarm.py::test_TC32_cancel_reactivates_sold_out_listing FAILED [ 86%]
+tests/test_directfarm.py::test_TC33_invalid_status_value_rejected PASSED [ 87%]
+tests/test_directfarm.py::test_TC34_admin_can_manage_status PASSED       [ 89%]
+tests/test_directfarm.py::test_TC35_admin_dashboard_matches_database PASSED [ 90%]
+tests/test_directfarm.py::test_TC36_xss_payload_is_escaped PASSED        [ 92%]
+tests/test_directfarm.py::test_TC37_sql_injection_in_filter_is_harmless PASSED [ 93%]
+tests/test_directfarm.py::test_TC38_unknown_ids_return_404 PASSED        [ 95%]
+tests/test_directfarm.py::test_TC39_concurrent_orders_cannot_oversell FAILED [ 96%]
+tests/test_directfarm.py::test_TC40_schema_sql_matches_orm FAILED        [ 98%]
+tests/test_directfarm.py::test_TC41_overlong_input_rejected_not_500 FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________ test_TC03_register_missing_required_field[locality] ______________
+
+client = <IsolatedClient <Flask 'app'>>, field = 'locality'
+
+    @pytest.mark.parametrize("field", ["name", "email", "password", "locality"])
+    def test_TC03_register_missing_required_field(client, field):
+        r = reg(client, **{field: ""})
+>       assert "/register" in r.location
+E       AssertionError: assert '/register' in '/login'
+E        +  where '/login' = <WrapperTestResponse streamed [302 FOUND]>.location
+
+tests/test_directfarm.py:73: AssertionError
+___________________ test_TC14_invalid_listing_rejected[bad0] ___________________
+
+as_user = <function as_user.<locals>._factory at 0x7fc82733c7c0>
+bad = {'price_per_unit': '-10'}
+
+    @pytest.mark.parametrize("bad", [
+        dict(price_per_unit="-10"), dict(price_per_unit="0"), dict(quantity_available="-5"),
+        dict(price_per_unit="abc"), dict(quantity_available="nan"), dict(price_per_unit="inf"),
+        dict(category="Furniture"), dict(crop_name="   "),
+        dict(price_per_unit="100000000"),
+    ])
+    def test_TC14_invalid_listing_rejected(as_user, bad):
+        c = as_user("fa@t.com")
+        r = new_listing(c, **bad)
+>       assert r.status_code == 302 and "/listings/new" in r.location
+E       AssertionError: assert (302 == 302 and '/listings/new' in '/dashboard')
+E        +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+E        +  and   '/dashboard' = <WrapperTestResponse streamed [302 FOUND]>.location
+
+tests/test_directfarm.py:166: AssertionError
+___________________ test_TC14_invalid_listing_rejected[bad1] ___________________
+
+as_user = <function as_user.<locals>._factory at 0x7fc82733cd60>
+bad = {'price_per_unit': '0'}
+
+    @pytest.mark.parametrize("bad", [
+        dict(price_per_unit="-10"), dict(price_per_unit="0"), dict(quantity_available="-5"),
+        dict(price_per_unit="abc"), dict(quantity_available="nan"), dict(price_per_unit="inf"),
+        dict(category="Furniture"), dict(crop_name="   "),
+        dict(price_per_unit="100000000"),
+    ])
+    def test_TC14_invalid_listing_rejected(as_user, bad):
+        c = as_user("fa@t.com")
+        r = new_listing(c, **bad)
+>       assert r.status_code == 302 and "/listings/new" in r.location
+E       AssertionError: assert (302 == 302 and '/listings/new' in '/dashboard')
+E        +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+E        +  and   '/dashboard' = <WrapperTestResponse streamed [302 FOUND]>.location
+
+tests/test_directfarm.py:166: AssertionError
+___________________ test_TC14_invalid_listing_rejected[bad2] ___________________
+
+as_user = <function as_user.<locals>._factory at 0x7fc82733c540>
+bad = {'quantity_available': '-5'}
+
+    @pytest.mark.parametrize("bad", [
+        dict(price_per_unit="-10"), dict(price_per_unit="0"), dict(quantity_available="-5"),
+        dict(price_per_unit="abc"), dict(quantity_available="nan"), dict(price_per_unit="inf"),
+        dict(category="Furniture"), dict(crop_name="   "),
+        dict(price_per_unit="100000000"),
+    ])
+    def test_TC14_invalid_listing_rejected(as_user, bad):
+        c = as_user("fa@t.com")
+        r = new_listing(c, **bad)
+>       assert r.status_code == 302 and "/listings/new" in r.location
+E       AssertionError: assert (302 == 302 and '/listings/new' in '/dashboard')
+E        +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+E        +  and   '/dashboard' = <WrapperTestResponse streamed [302 FOUND]>.location
+
+tests/test_directfarm.py:166: AssertionError
+___________________ test_TC14_invalid_listing_rejected[bad4] ___________________
+
+self = <sqlalchemy.engine.base.Connection object at 0x7fc8273313a0>
+dialect = <sqlalchemy.dialects.mysql.pymysql.MySQLDialect_pymysql object at 0x7fc8284923f0>
+context = <sqlalchemy.dialects.mysql.mysqldb.MySQLExecutionContext_mysqldb object at 0x7fc8274cec30>
+statement = <sqlalchemy.dialects.mysql.mysqldb.MySQLCompiler_mysqldb object at 0x7fc8274885c0>
+parameters = [{'farmer_id': 2, 'crop_name': 'Onion', 'category': 'Vegetable', 'price_per_unit': 25.0, ...}]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Unpack[TupleAny]]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        evt_handled: bool = False
+        try:
+            if self._has_events or self.engine._has_events:
+                for fn in self.dispatch.before_cursor_execute:
+                    str_statement, effective_parameters = fn(
+                        self,
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                        context.executemany,
+                    )
+    
+            if self._echo:
+                self._log_info(str_statement)
+    
+                stats = context._get_cache_stats()
+    
+                self._log_parameters(
+                    effective_parameters, stats, ismulti=context.executemany
+                )
+    
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:151: in execute
+    query = self.mogrify(query, args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:129: in mogrify
+    query = query % self._escape_args(args, conn)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:104: in _escape_args
+    return {key: conn.literal(val) for (key, val) in args.items()}
+                 ^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:530: in literal
+    return self.escape(obj, self.encoders)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:523: in escape
+    return converters.escape_item(obj, self.charset, mapping=mapping)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/converters.py:25: in escape_item
+    val = encoder(val, mapping)
+          ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = nan
+mapping = {<class 'bool'>: <function escape_bool at 0x7fc827511800>, <class 'int'>: <function escape_int at 0x7fc8275118a0>, <class 'float'>: <function escape_float at 0x7fc827511940>, <class 'str'>: <function escape_str at 0x7fc827511bc0>, ...}
+
+    def escape_float(value, mapping=None):
+        s = repr(value)
+        if s in ("inf", "-inf", "nan"):
+>           raise ProgrammingError("%s can not be used with MySQL" % s)
+E           pymysql.err.ProgrammingError: nan can not be used with MySQL
+
+/usr/local/lib/python3.12/dist-packages/pymysql/converters.py:56: ProgrammingError
+
+The above exception was the direct cause of the following exception:
+
+as_user = <function as_user.<locals>._factory at 0x7fc82733d300>
+bad = {'quantity_available': 'nan'}
+
+    @pytest.mark.parametrize("bad", [
+        dict(price_per_unit="-10"), dict(price_per_unit="0"), dict(quantity_available="-5"),
+        dict(price_per_unit="abc"), dict(quantity_available="nan"), dict(price_per_unit="inf"),
+        dict(category="Furniture"), dict(crop_name="   "),
+        dict(price_per_unit="100000000"),
+    ])
+    def test_TC14_invalid_listing_rejected(as_user, bad):
+        c = as_user("fa@t.com")
+>       r = new_listing(c, **bad)
+            ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_directfarm.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_directfarm.py:25: in new_listing
+    return client.post("/listings/new", data=data, follow_redirects=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:1167: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:33: in open
+    return super().open(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/testing.py:235: in open
+    response = super().open(
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:1116: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:988: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:1264: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:1498: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:1476: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:1473: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:882: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:880: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:865: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask_login/utils.py:290: in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app.py:196: in new_listing
+    db.session.commit()
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/scoping.py:611: in commit
+    return self._proxied.commit()
+           ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:2177: in commit
+    trans.commit(_to_root=True)
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>:2: in commit
+    return target(fn, self, _to_root=_to_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:1412: in commit
+    self._prepare_impl()
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>:2: in _prepare_impl
+    return target(fn, self)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:1386: in _prepare_impl
+    self.session.flush()
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:4769: in _flush
+    with util.safe_reraise():
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:4730: in _flush
+    flush_context.execute()
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/unitofwork.py:467: in execute
+    rec.execute(self)
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/unitofwork.py:643: in execute
+    util.preloaded.orm_persistence._save_obj(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/persistence.py:92: in _save_obj
+    _emit_insert_statements(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/persistence.py:1250: in _emit_insert_statements
+    result = connection.execute(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1494: in execute
+    return meth(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/sql/elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:151: in execute
+    query = self.mogrify(query, args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:129: in mogrify
+    query = query % self._escape_args(args, conn)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:104: in _escape_args
+    return {key: conn.literal(val) for (key, val) in args.items()}
+                 ^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:530: in literal
+    return self.escape(obj, self.encoders)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:523: in escape
+    return converters.escape_item(obj, self.charset, mapping=mapping)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/converters.py:25: in escape_item
+    val = encoder(val, mapping)
+          ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = nan
+mapping = {<class 'bool'>: <function escape_bool at 0x7fc827511800>, <class 'int'>: <function escape_int at 0x7fc8275118a0>, <class 'float'>: <function escape_float at 0x7fc827511940>, <class 'str'>: <function escape_str at 0x7fc827511bc0>, ...}
+
+    def escape_float(value, mapping=None):
+        s = repr(value)
+        if s in ("inf", "-inf", "nan"):
+>           raise ProgrammingError("%s can not be used with MySQL" % s)
+E           sqlalchemy.exc.ProgrammingError: (pymysql.err.ProgrammingError) nan can not be used with MySQL
+E           [SQL: INSERT INTO produce_listing (farmer_id, crop_name, category, price_per_unit, unit, quantity_available, locality, is_active, created_at) VALUES (%(farmer_id)s, %(crop_name)s, %(category)s, %(price_per_unit)s, %(unit)s, %(quantity_available)s, %(locality)s, %(is_active)s, %(created_at)s)]
+E           [parameters: {'farmer_id': 2, 'crop_name': 'Onion', 'category': 'Vegetable', 'price_per_unit': 25.0, 'unit': 'kg', 'quantity_available': nan, 'locality': 'Dadri', 'is_active': 1, 'created_at': datetime.datetime(2026, 12, 15, 8, 21, 4, 533985)}]
+E           (Background on this error at: https://sqlalche.me/e/21/f405)
+
+/usr/local/lib/python3.12/dist-packages/pymysql/converters.py:56: ProgrammingError
+___________________ test_TC14_invalid_listing_rejected[bad5] ___________________
+
+self = <sqlalchemy.engine.base.Connection object at 0x7fc8273db050>
+dialect = <sqlalchemy.dialects.mysql.pymysql.MySQLDialect_pymysql object at 0x7fc8284923f0>
+context = <sqlalchemy.dialects.mysql.mysqldb.MySQLExecutionContext_mysqldb object at 0x7fc8273d8650>
+statement = <sqlalchemy.dialects.mysql.mysqldb.MySQLCompiler_mysqldb object at 0x7fc8274885c0>
+parameters = [{'farmer_id': 2, 'crop_name': 'Onion', 'category': 'Vegetable', 'price_per_unit': inf, ...}]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Unpack[TupleAny]]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        evt_handled: bool = False
+        try:
+            if self._has_events or self.engine._has_events:
+                for fn in self.dispatch.before_cursor_execute:
+                    str_statement, effective_parameters = fn(
+                        self,
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                        context.executemany,
+                    )
+    
+            if self._echo:
+                self._log_info(str_statement)
+    
+                stats = context._get_cache_stats()
+    
+                self._log_parameters(
+                    effective_parameters, stats, ismulti=context.executemany
+                )
+    
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:151: in execute
+    query = self.mogrify(query, args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:129: in mogrify
+    query = query % self._escape_args(args, conn)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:104: in _escape_args
+    return {key: conn.literal(val) for (key, val) in args.items()}
+                 ^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:530: in literal
+    return self.escape(obj, self.encoders)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:523: in escape
+    return converters.escape_item(obj, self.charset, mapping=mapping)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/converters.py:25: in escape_item
+    val = encoder(val, mapping)
+          ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = inf
+mapping = {<class 'bool'>: <function escape_bool at 0x7fc827511800>, <class 'int'>: <function escape_int at 0x7fc8275118a0>, <class 'float'>: <function escape_float at 0x7fc827511940>, <class 'str'>: <function escape_str at 0x7fc827511bc0>, ...}
+
+    def escape_float(value, mapping=None):
+        s = repr(value)
+        if s in ("inf", "-inf", "nan"):
+>           raise ProgrammingError("%s can not be used with MySQL" % s)
+E           pymysql.err.ProgrammingError: inf can not be used with MySQL
+
+/usr/local/lib/python3.12/dist-packages/pymysql/converters.py:56: ProgrammingError
+
+The above exception was the direct cause of the following exception:
+
+as_user = <function as_user.<locals>._factory at 0x7fc82733f920>
+bad = {'price_per_unit': 'inf'}
+
+    @pytest.mark.parametrize("bad", [
+        dict(price_per_unit="-10"), dict(price_per_unit="0"), dict(quantity_available="-5"),
+        dict(price_per_unit="abc"), dict(quantity_available="nan"), dict(price_per_unit="inf"),
+        dict(category="Furniture"), dict(crop_name="   "),
+        dict(price_per_unit="100000000"),
+    ])
+    def test_TC14_invalid_listing_rejected(as_user, bad):
+        c = as_user("fa@t.com")
+>       r = new_listing(c, **bad)
+            ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_directfarm.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_directfarm.py:25: in new_listing
+    return client.post("/listings/new", data=data, follow_redirects=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:1167: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:33: in open
+    return super().open(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/testing.py:235: in open
+    response = super().open(
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:1116: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:988: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:1264: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:1498: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:1476: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:1473: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:882: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:880: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:865: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask_login/utils.py:290: in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app.py:196: in new_listing
+    db.session.commit()
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/scoping.py:611: in commit
+    return self._proxied.commit()
+           ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:2177: in commit
+    trans.commit(_to_root=True)
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>:2: in commit
+    return target(fn, self, _to_root=_to_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:1412: in commit
+    self._prepare_impl()
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>:2: in _prepare_impl
+    return target(fn, self)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:1386: in _prepare_impl
+    self.session.flush()
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:4769: in _flush
+    with util.safe_reraise():
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:4730: in _flush
+    flush_context.execute()
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/unitofwork.py:467: in execute
+    rec.execute(self)
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/unitofwork.py:643: in execute
+    util.preloaded.orm_persistence._save_obj(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/persistence.py:92: in _save_obj
+    _emit_insert_statements(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/persistence.py:1250: in _emit_insert_statements
+    result = connection.execute(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1494: in execute
+    return meth(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/sql/elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:151: in execute
+    query = self.mogrify(query, args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:129: in mogrify
+    query = query % self._escape_args(args, conn)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:104: in _escape_args
+    return {key: conn.literal(val) for (key, val) in args.items()}
+                 ^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:530: in literal
+    return self.escape(obj, self.encoders)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:523: in escape
+    return converters.escape_item(obj, self.charset, mapping=mapping)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/converters.py:25: in escape_item
+    val = encoder(val, mapping)
+          ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = inf
+mapping = {<class 'bool'>: <function escape_bool at 0x7fc827511800>, <class 'int'>: <function escape_int at 0x7fc8275118a0>, <class 'float'>: <function escape_float at 0x7fc827511940>, <class 'str'>: <function escape_str at 0x7fc827511bc0>, ...}
+
+    def escape_float(value, mapping=None):
+        s = repr(value)
+        if s in ("inf", "-inf", "nan"):
+>           raise ProgrammingError("%s can not be used with MySQL" % s)
+E           sqlalchemy.exc.ProgrammingError: (pymysql.err.ProgrammingError) inf can not be used with MySQL
+E           [SQL: INSERT INTO produce_listing (farmer_id, crop_name, category, price_per_unit, unit, quantity_available, locality, is_active, created_at) VALUES (%(farmer_id)s, %(crop_name)s, %(category)s, %(price_per_unit)s, %(unit)s, %(quantity_available)s, %(locality)s, %(is_active)s, %(created_at)s)]
+E           [parameters: {'farmer_id': 2, 'crop_name': 'Onion', 'category': 'Vegetable', 'price_per_unit': inf, 'unit': 'kg', 'quantity_available': 80.0, 'locality': 'Dadri', 'is_active': 1, 'created_at': datetime.datetime(2026, 12, 15, 8, 21, 5, 248397)}]
+E           (Background on this error at: https://sqlalche.me/e/21/f405)
+
+/usr/local/lib/python3.12/dist-packages/pymysql/converters.py:56: ProgrammingError
+___________________ test_TC14_invalid_listing_rejected[bad8] ___________________
+
+self = <sqlalchemy.engine.base.Connection object at 0x7fc8274cf8f0>
+dialect = <sqlalchemy.dialects.mysql.pymysql.MySQLDialect_pymysql object at 0x7fc8284923f0>
+context = <sqlalchemy.dialects.mysql.mysqldb.MySQLExecutionContext_mysqldb object at 0x7fc82739be00>
+statement = <sqlalchemy.dialects.mysql.mysqldb.MySQLCompiler_mysqldb object at 0x7fc8274885c0>
+parameters = [{'farmer_id': 2, 'crop_name': 'Onion', 'category': 'Vegetable', 'price_per_unit': 100000000.0, ...}]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Unpack[TupleAny]]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        evt_handled: bool = False
+        try:
+            if self._has_events or self.engine._has_events:
+                for fn in self.dispatch.before_cursor_execute:
+                    str_statement, effective_parameters = fn(
+                        self,
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                        context.executemany,
+                    )
+    
+            if self._echo:
+                self._log_info(str_statement)
+    
+                stats = context._get_cache_stats()
+    
+                self._log_parameters(
+                    effective_parameters, stats, ismulti=context.executemany
+                )
+    
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:153: in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:322: in _query
+    conn.query(q)
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:563: in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:825: in _read_query_result
+    result.read()
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:1199: in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:775: in _read_packet
+    packet.raise_for_error()
+/usr/local/lib/python3.12/dist-packages/pymysql/protocol.py:219: in raise_for_error
+    err.raise_mysql_exception(self._data)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = b"\xff\xf0\x04#22003Out of range value for column 'price_per_unit' at row 1"
+
+    def raise_mysql_exception(data):
+        errno = struct.unpack("<h", data[1:3])[0]
+        # https://dev.mysql.com/doc/dev/mysql-server/latest/page_protocol_basic_err_packet.html
+        # Error packet has optional sqlstate that is 5 bytes and starts with '#'.
+        if data[3] == 0x23:  # '#'
+            # sqlstate = data[4:9].decode()
+            # TODO: Append (sqlstate) in the error message. This will be come in next minor release.
+            errval = data[9:].decode("utf-8", "replace")
+        else:
+            errval = data[3:].decode("utf-8", "replace")
+        errorclass = error_map.get(errno)
+        if errorclass is None:
+            errorclass = InternalError if errno < 1000 else OperationalError
+>       raise errorclass(errno, errval)
+E       pymysql.err.DataError: (1264, "Out of range value for column 'price_per_unit' at row 1")
+
+/usr/local/lib/python3.12/dist-packages/pymysql/err.py:150: DataError
+
+The above exception was the direct cause of the following exception:
+
+as_user = <function as_user.<locals>._factory at 0x7fc82733c040>
+bad = {'price_per_unit': '100000000'}
+
+    @pytest.mark.parametrize("bad", [
+        dict(price_per_unit="-10"), dict(price_per_unit="0"), dict(quantity_available="-5"),
+        dict(price_per_unit="abc"), dict(quantity_available="nan"), dict(price_per_unit="inf"),
+        dict(category="Furniture"), dict(crop_name="   "),
+        dict(price_per_unit="100000000"),
+    ])
+    def test_TC14_invalid_listing_rejected(as_user, bad):
+        c = as_user("fa@t.com")
+>       r = new_listing(c, **bad)
+            ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_directfarm.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_directfarm.py:25: in new_listing
+    return client.post("/listings/new", data=data, follow_redirects=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:1167: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:33: in open
+    return super().open(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/testing.py:235: in open
+    response = super().open(
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:1116: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:988: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:1264: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:1498: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:1476: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:1473: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:882: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:880: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:865: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask_login/utils.py:290: in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app.py:196: in new_listing
+    db.session.commit()
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/scoping.py:611: in commit
+    return self._proxied.commit()
+           ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:2177: in commit
+    trans.commit(_to_root=True)
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>:2: in commit
+    return target(fn, self, _to_root=_to_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:1412: in commit
+    self._prepare_impl()
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>:2: in _prepare_impl
+    return target(fn, self)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:1386: in _prepare_impl
+    self.session.flush()
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:4769: in _flush
+    with util.safe_reraise():
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:4730: in _flush
+    flush_context.execute()
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/unitofwork.py:467: in execute
+    rec.execute(self)
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/unitofwork.py:643: in execute
+    util.preloaded.orm_persistence._save_obj(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/persistence.py:92: in _save_obj
+    _emit_insert_statements(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/persistence.py:1250: in _emit_insert_statements
+    result = connection.execute(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1494: in execute
+    return meth(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/sql/elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:153: in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:322: in _query
+    conn.query(q)
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:563: in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:825: in _read_query_result
+    result.read()
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:1199: in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:775: in _read_packet
+    packet.raise_for_error()
+/usr/local/lib/python3.12/dist-packages/pymysql/protocol.py:219: in raise_for_error
+    err.raise_mysql_exception(self._data)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = b"\xff\xf0\x04#22003Out of range value for column 'price_per_unit' at row 1"
+
+    def raise_mysql_exception(data):
+        errno = struct.unpack("<h", data[1:3])[0]
+        # https://dev.mysql.com/doc/dev/mysql-server/latest/page_protocol_basic_err_packet.html
+        # Error packet has optional sqlstate that is 5 bytes and starts with '#'.
+        if data[3] == 0x23:  # '#'
+            # sqlstate = data[4:9].decode()
+            # TODO: Append (sqlstate) in the error message. This will be come in next minor release.
+            errval = data[9:].decode("utf-8", "replace")
+        else:
+            errval = data[3:].decode("utf-8", "replace")
+        errorclass = error_map.get(errno)
+        if errorclass is None:
+            errorclass = InternalError if errno < 1000 else OperationalError
+>       raise errorclass(errno, errval)
+E       sqlalchemy.exc.DataError: (pymysql.err.DataError) (1264, "Out of range value for column 'price_per_unit' at row 1")
+E       [SQL: INSERT INTO produce_listing (farmer_id, crop_name, category, price_per_unit, unit, quantity_available, locality, is_active, created_at) VALUES (%(farmer_id)s, %(crop_name)s, %(category)s, %(price_per_unit)s, %(unit)s, %(quantity_available)s, %(locality)s, %(is_active)s, %(created_at)s)]
+E       [parameters: {'farmer_id': 2, 'crop_name': 'Onion', 'category': 'Vegetable', 'price_per_unit': 100000000.0, 'unit': 'kg', 'quantity_available': 80.0, 'locality': 'Dadri', 'is_active': 1, 'created_at': datetime.datetime(2026, 12, 15, 8, 21, 7, 201172)}]
+E       (Background on this error at: https://sqlalche.me/e/21/9h9h)
+
+/usr/local/lib/python3.12/dist-packages/pymysql/err.py:150: DataError
+___________________ test_TC16_edit_listing_negative_rejected ___________________
+
+as_user = <function as_user.<locals>._factory at 0x7fc82733ff60>, listing = 1
+
+    def test_TC16_edit_listing_negative_rejected(as_user, listing):
+        c = as_user("fa@t.com")
+        c.post(f"/listings/{listing}/edit", data=dict(
+            crop_name="Tomato", category="Vegetable", price_per_unit="-1", unit="kg",
+            quantity_available="5", locality="X"))
+>       assert ProduceListing.query.get(listing).price_per_unit == Decimal("30.00")
+E       AssertionError: assert Decimal('-1.00') == Decimal('30.00')
+E        +  where Decimal('-1.00') = <ProduceListing 1>.price_per_unit
+E        +    where <ProduceListing 1> = get(1)
+E        +      where get = <flask_sqlalchemy.query.Query object at 0x7fc827332390>.get
+E        +        where <flask_sqlalchemy.query.Query object at 0x7fc827332390> = ProduceListing.query
+E        +  and   Decimal('30.00') = Decimal('30.00')
+
+tests/test_directfarm.py:186: AssertionError
+___________________ test_TC24_invalid_quantity_rejected[nan] ___________________
+
+self = <sqlalchemy.engine.base.Connection object at 0x7fc8273915e0>
+dialect = <sqlalchemy.dialects.mysql.pymysql.MySQLDialect_pymysql object at 0x7fc8284923f0>
+context = <sqlalchemy.dialects.mysql.mysqldb.MySQLExecutionContext_mysqldb object at 0x7fc8273907d0>
+statement = <sqlalchemy.dialects.mysql.mysqldb.MySQLCompiler_mysqldb object at 0x7fc82748b050>
+parameters = [{'quantity_available': nan, 'produce_listing_id': 1}]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Unpack[TupleAny]]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        evt_handled: bool = False
+        try:
+            if self._has_events or self.engine._has_events:
+                for fn in self.dispatch.before_cursor_execute:
+                    str_statement, effective_parameters = fn(
+                        self,
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                        context.executemany,
+                    )
+    
+            if self._echo:
+                self._log_info(str_statement)
+    
+                stats = context._get_cache_stats()
+    
+                self._log_parameters(
+                    effective_parameters, stats, ismulti=context.executemany
+                )
+    
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:151: in execute
+    query = self.mogrify(query, args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:129: in mogrify
+    query = query % self._escape_args(args, conn)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:104: in _escape_args
+    return {key: conn.literal(val) for (key, val) in args.items()}
+                 ^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:530: in literal
+    return self.escape(obj, self.encoders)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:523: in escape
+    return converters.escape_item(obj, self.charset, mapping=mapping)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/converters.py:25: in escape_item
+    val = encoder(val, mapping)
+          ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = nan
+mapping = {<class 'bool'>: <function escape_bool at 0x7fc827511800>, <class 'int'>: <function escape_int at 0x7fc8275118a0>, <class 'float'>: <function escape_float at 0x7fc827511940>, <class 'str'>: <function escape_str at 0x7fc827511bc0>, ...}
+
+    def escape_float(value, mapping=None):
+        s = repr(value)
+        if s in ("inf", "-inf", "nan"):
+>           raise ProgrammingError("%s can not be used with MySQL" % s)
+E           pymysql.err.ProgrammingError: nan can not be used with MySQL
+
+/usr/local/lib/python3.12/dist-packages/pymysql/converters.py:56: ProgrammingError
+
+The above exception was the direct cause of the following exception:
+
+as_user = <function as_user.<locals>._factory at 0x7fc825ec2fc0>, listing = 1
+qty = 'nan'
+
+    @pytest.mark.parametrize("qty", ["0", "-3", "abc", "nan", "inf", ""])
+    def test_TC24_invalid_quantity_rejected(as_user, listing, qty):
+>       r = place(as_user("ba@t.com"), listing, qty)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_directfarm.py:258: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_directfarm.py:29: in place
+    return client.post(f"/listings/{listing_id}", data={"quantity": str(qty)},
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:1167: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:33: in open
+    return super().open(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/testing.py:235: in open
+    response = super().open(
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:1116: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:988: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:1264: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:1498: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:1476: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:1473: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:882: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:880: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:865: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask_login/utils.py:290: in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app.py:319: in listing_detail
+    db.session.commit()
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/scoping.py:611: in commit
+    return self._proxied.commit()
+           ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:2177: in commit
+    trans.commit(_to_root=True)
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>:2: in commit
+    return target(fn, self, _to_root=_to_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:1412: in commit
+    self._prepare_impl()
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>:2: in _prepare_impl
+    return target(fn, self)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:1386: in _prepare_impl
+    self.session.flush()
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:4769: in _flush
+    with util.safe_reraise():
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:4730: in _flush
+    flush_context.execute()
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/unitofwork.py:467: in execute
+    rec.execute(self)
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/unitofwork.py:643: in execute
+    util.preloaded.orm_persistence._save_obj(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/persistence.py:84: in _save_obj
+    _emit_update_statements(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/persistence.py:929: in _emit_update_statements
+    c = connection.execute(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1494: in execute
+    return meth(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/sql/elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:151: in execute
+    query = self.mogrify(query, args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:129: in mogrify
+    query = query % self._escape_args(args, conn)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:104: in _escape_args
+    return {key: conn.literal(val) for (key, val) in args.items()}
+                 ^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:530: in literal
+    return self.escape(obj, self.encoders)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:523: in escape
+    return converters.escape_item(obj, self.charset, mapping=mapping)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/converters.py:25: in escape_item
+    val = encoder(val, mapping)
+          ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = nan
+mapping = {<class 'bool'>: <function escape_bool at 0x7fc827511800>, <class 'int'>: <function escape_int at 0x7fc8275118a0>, <class 'float'>: <function escape_float at 0x7fc827511940>, <class 'str'>: <function escape_str at 0x7fc827511bc0>, ...}
+
+    def escape_float(value, mapping=None):
+        s = repr(value)
+        if s in ("inf", "-inf", "nan"):
+>           raise ProgrammingError("%s can not be used with MySQL" % s)
+E           sqlalchemy.exc.ProgrammingError: (pymysql.err.ProgrammingError) nan can not be used with MySQL
+E           [SQL: UPDATE produce_listing SET quantity_available=%(quantity_available)s WHERE produce_listing.id = %(produce_listing_id)s]
+E           [parameters: {'quantity_available': nan, 'produce_listing_id': 1}]
+E           (Background on this error at: https://sqlalche.me/e/21/f405)
+
+/usr/local/lib/python3.12/dist-packages/pymysql/converters.py:56: ProgrammingError
+___________________ test_TC25_cannot_order_inactive_listing ____________________
+
+as_user = <function as_user.<locals>._factory at 0x7fc825ec1760>, listing = 1
+
+    def test_TC25_cannot_order_inactive_listing(as_user, listing):
+        as_user("fa@t.com").post(f"/listings/{listing}/toggle")
+        r = place(as_user("ba@t.com"), listing, 5)
+        assert r.status_code in (302, 404)
+>       assert Order.query.count() == 0 and stock(listing) == Decimal("120.00")
+E       assert (1 == 0)
+E        +  where 1 = count()
+E        +    where count = <flask_sqlalchemy.query.Query object at 0x7fc8273cb890>.count
+E        +      where <flask_sqlalchemy.query.Query object at 0x7fc8273cb890> = Order.query
+
+tests/test_directfarm.py:267: AssertionError
+______________ test_TC26_order_total_rejected_if_overflows_column ______________
+
+self = <sqlalchemy.engine.base.Connection object at 0x7fc827392e70>
+dialect = <sqlalchemy.dialects.mysql.pymysql.MySQLDialect_pymysql object at 0x7fc8284923f0>
+context = <sqlalchemy.dialects.mysql.mysqldb.MySQLExecutionContext_mysqldb object at 0x7fc827390aa0>
+statement = <sqlalchemy.dialects.mysql.mysqldb.MySQLCompiler_mysqldb object at 0x7fc8274cfc80>
+parameters = [{'buyer_id': 4, 'listing_id': 1, 'quantity_ordered': 5.0, 'total_price': 499999995.0, ...}]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Unpack[TupleAny]]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        evt_handled: bool = False
+        try:
+            if self._has_events or self.engine._has_events:
+                for fn in self.dispatch.before_cursor_execute:
+                    str_statement, effective_parameters = fn(
+                        self,
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                        context.executemany,
+                    )
+    
+            if self._echo:
+                self._log_info(str_statement)
+    
+                stats = context._get_cache_stats()
+    
+                self._log_parameters(
+                    effective_parameters, stats, ismulti=context.executemany
+                )
+    
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:153: in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:322: in _query
+    conn.query(q)
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:563: in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:825: in _read_query_result
+    result.read()
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:1199: in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:775: in _read_packet
+    packet.raise_for_error()
+/usr/local/lib/python3.12/dist-packages/pymysql/protocol.py:219: in raise_for_error
+    err.raise_mysql_exception(self._data)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = b"\xff\xf0\x04#22003Out of range value for column 'total_price' at row 1"
+
+    def raise_mysql_exception(data):
+        errno = struct.unpack("<h", data[1:3])[0]
+        # https://dev.mysql.com/doc/dev/mysql-server/latest/page_protocol_basic_err_packet.html
+        # Error packet has optional sqlstate that is 5 bytes and starts with '#'.
+        if data[3] == 0x23:  # '#'
+            # sqlstate = data[4:9].decode()
+            # TODO: Append (sqlstate) in the error message. This will be come in next minor release.
+            errval = data[9:].decode("utf-8", "replace")
+        else:
+            errval = data[3:].decode("utf-8", "replace")
+        errorclass = error_map.get(errno)
+        if errorclass is None:
+            errorclass = InternalError if errno < 1000 else OperationalError
+>       raise errorclass(errno, errval)
+E       pymysql.err.DataError: (1264, "Out of range value for column 'total_price' at row 1")
+
+/usr/local/lib/python3.12/dist-packages/pymysql/err.py:150: DataError
+
+The above exception was the direct cause of the following exception:
+
+as_user = <function as_user.<locals>._factory at 0x7fc825ec1c60>
+app = <Flask 'app'>
+
+    def test_TC26_order_total_rejected_if_overflows_column(as_user, app):
+        fa = User.query.filter_by(email="fa@t.com").first()
+        l = ProduceListing(farmer_id=fa.id, crop_name="Saffron", category="Other",
+                           price_per_unit=Decimal("99999999.00"), unit="kg",
+                           quantity_available=Decimal("50"), locality="X")
+        db.session.add(l); db.session.commit()
+>       r = place(as_user("ba@t.com"), l.id, 5)               # total 499,999,995 > DECIMAL(10,2)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_directfarm.py:276: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_directfarm.py:29: in place
+    return client.post(f"/listings/{listing_id}", data={"quantity": str(qty)},
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:1167: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:33: in open
+    return super().open(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/testing.py:235: in open
+    response = super().open(
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:1116: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:988: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:1264: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:1498: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:1476: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:1473: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:882: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:880: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:865: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask_login/utils.py:290: in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app.py:319: in listing_detail
+    db.session.commit()
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/scoping.py:611: in commit
+    return self._proxied.commit()
+           ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:2177: in commit
+    trans.commit(_to_root=True)
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>:2: in commit
+    return target(fn, self, _to_root=_to_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:1412: in commit
+    self._prepare_impl()
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>:2: in _prepare_impl
+    return target(fn, self)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:1386: in _prepare_impl
+    self.session.flush()
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:4769: in _flush
+    with util.safe_reraise():
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:4730: in _flush
+    flush_context.execute()
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/unitofwork.py:467: in execute
+    rec.execute(self)
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/unitofwork.py:643: in execute
+    util.preloaded.orm_persistence._save_obj(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/persistence.py:92: in _save_obj
+    _emit_insert_statements(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/persistence.py:1250: in _emit_insert_statements
+    result = connection.execute(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1494: in execute
+    return meth(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/sql/elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:153: in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:322: in _query
+    conn.query(q)
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:563: in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:825: in _read_query_result
+    result.read()
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:1199: in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:775: in _read_packet
+    packet.raise_for_error()
+/usr/local/lib/python3.12/dist-packages/pymysql/protocol.py:219: in raise_for_error
+    err.raise_mysql_exception(self._data)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = b"\xff\xf0\x04#22003Out of range value for column 'total_price' at row 1"
+
+    def raise_mysql_exception(data):
+        errno = struct.unpack("<h", data[1:3])[0]
+        # https://dev.mysql.com/doc/dev/mysql-server/latest/page_protocol_basic_err_packet.html
+        # Error packet has optional sqlstate that is 5 bytes and starts with '#'.
+        if data[3] == 0x23:  # '#'
+            # sqlstate = data[4:9].decode()
+            # TODO: Append (sqlstate) in the error message. This will be come in next minor release.
+            errval = data[9:].decode("utf-8", "replace")
+        else:
+            errval = data[3:].decode("utf-8", "replace")
+        errorclass = error_map.get(errno)
+        if errorclass is None:
+            errorclass = InternalError if errno < 1000 else OperationalError
+>       raise errorclass(errno, errval)
+E       sqlalchemy.exc.DataError: (pymysql.err.DataError) (1264, "Out of range value for column 'total_price' at row 1")
+E       [SQL: INSERT INTO `order` (buyer_id, listing_id, quantity_ordered, total_price, status, order_date, updated_at) VALUES (%(buyer_id)s, %(listing_id)s, %(quantity_ordered)s, %(total_price)s, %(status)s, %(order_date)s, %(updated_at)s)]
+E       [parameters: {'buyer_id': 4, 'listing_id': 1, 'quantity_ordered': 5.0, 'total_price': 499999995.0, 'status': 'Pending', 'order_date': datetime.datetime(2026, 12, 15, 8, 21, 19, 300749), 'updated_at': datetime.datetime(2026, 12, 15, 8, 21, 19, 300754)}]
+E       (Background on this error at: https://sqlalche.me/e/21/9h9h)
+
+/usr/local/lib/python3.12/dist-packages/pymysql/err.py:150: DataError
+_________________ test_TC28_invalid_transitions_blocked[path0] _________________
+
+as_user = <function as_user.<locals>._factory at 0x7fc825ec27a0>, listing = 1
+path = ['Fulfilled']
+
+    @pytest.mark.parametrize("path", [["Fulfilled"],                      # skip Confirmed
+                                      ["Confirmed", "Pending"],           # go backwards
+                                      ["Confirmed", "Fulfilled", "Cancelled"],   # cancel after fulfil
+                                      ["Confirmed", "Fulfilled", "Pending"]])
+    def test_TC28_invalid_transitions_blocked(as_user, listing, path):
+        oid = make_order(as_user, listing)
+        f = as_user("fa@t.com")
+        expected = "Pending"
+        for s in path:
+            set_status(f, oid, s)
+            now = order_obj(oid).status
+            if s in ("Confirmed",) and expected == "Pending":
+                expected = "Confirmed"
+            elif s == "Fulfilled" and expected == "Confirmed":
+                expected = "Fulfilled"
+>           assert now == expected, f"{s} must not be accepted from {expected}"
+E           AssertionError: Fulfilled must not be accepted from Pending
+E           assert 'Fulfilled' == 'Pending'
+E             
+E             - Pending
+E             + Fulfilled
+
+tests/test_directfarm.py:307: AssertionError
+_________________ test_TC28_invalid_transitions_blocked[path1] _________________
+
+as_user = <function as_user.<locals>._factory at 0x7fc825dc5760>, listing = 1
+path = ['Confirmed', 'Pending']
+
+    @pytest.mark.parametrize("path", [["Fulfilled"],                      # skip Confirmed
+                                      ["Confirmed", "Pending"],           # go backwards
+                                      ["Confirmed", "Fulfilled", "Cancelled"],   # cancel after fulfil
+                                      ["Confirmed", "Fulfilled", "Pending"]])
+    def test_TC28_invalid_transitions_blocked(as_user, listing, path):
+        oid = make_order(as_user, listing)
+        f = as_user("fa@t.com")
+        expected = "Pending"
+        for s in path:
+            set_status(f, oid, s)
+            now = order_obj(oid).status
+            if s in ("Confirmed",) and expected == "Pending":
+                expected = "Confirmed"
+            elif s == "Fulfilled" and expected == "Confirmed":
+                expected = "Fulfilled"
+>           assert now == expected, f"{s} must not be accepted from {expected}"
+E           AssertionError: Pending must not be accepted from Confirmed
+E           assert 'Pending' == 'Confirmed'
+E             
+E             - Confirmed
+E             + Pending
+
+tests/test_directfarm.py:307: AssertionError
+_________________ test_TC28_invalid_transitions_blocked[path2] _________________
+
+as_user = <function as_user.<locals>._factory at 0x7fc825dc4cc0>, listing = 1
+path = ['Confirmed', 'Fulfilled', 'Cancelled']
+
+    @pytest.mark.parametrize("path", [["Fulfilled"],                      # skip Confirmed
+                                      ["Confirmed", "Pending"],           # go backwards
+                                      ["Confirmed", "Fulfilled", "Cancelled"],   # cancel after fulfil
+                                      ["Confirmed", "Fulfilled", "Pending"]])
+    def test_TC28_invalid_transitions_blocked(as_user, listing, path):
+        oid = make_order(as_user, listing)
+        f = as_user("fa@t.com")
+        expected = "Pending"
+        for s in path:
+            set_status(f, oid, s)
+            now = order_obj(oid).status
+            if s in ("Confirmed",) and expected == "Pending":
+                expected = "Confirmed"
+            elif s == "Fulfilled" and expected == "Confirmed":
+                expected = "Fulfilled"
+>           assert now == expected, f"{s} must not be accepted from {expected}"
+E           AssertionError: Cancelled must not be accepted from Fulfilled
+E           assert 'Cancelled' == 'Fulfilled'
+E             
+E             - Fulfilled
+E             + Cancelled
+
+tests/test_directfarm.py:307: AssertionError
+_________________ test_TC28_invalid_transitions_blocked[path3] _________________
+
+as_user = <function as_user.<locals>._factory at 0x7fc825dc54e0>, listing = 1
+path = ['Confirmed', 'Fulfilled', 'Pending']
+
+    @pytest.mark.parametrize("path", [["Fulfilled"],                      # skip Confirmed
+                                      ["Confirmed", "Pending"],           # go backwards
+                                      ["Confirmed", "Fulfilled", "Cancelled"],   # cancel after fulfil
+                                      ["Confirmed", "Fulfilled", "Pending"]])
+    def test_TC28_invalid_transitions_blocked(as_user, listing, path):
+        oid = make_order(as_user, listing)
+        f = as_user("fa@t.com")
+        expected = "Pending"
+        for s in path:
+            set_status(f, oid, s)
+            now = order_obj(oid).status
+            if s in ("Confirmed",) and expected == "Pending":
+                expected = "Confirmed"
+            elif s == "Fulfilled" and expected == "Confirmed":
+                expected = "Fulfilled"
+>           assert now == expected, f"{s} must not be accepted from {expected}"
+E           AssertionError: Pending must not be accepted from Fulfilled
+E           assert 'Pending' == 'Fulfilled'
+E             
+E             - Fulfilled
+E             + Pending
+
+tests/test_directfarm.py:307: AssertionError
+____________________ test_TC29_farmer_cancel_restores_stock ____________________
+
+as_user = <function as_user.<locals>._factory at 0x7fc825dc44a0>, listing = 1
+
+    def test_TC29_farmer_cancel_restores_stock(as_user, listing):
+        oid = make_order(as_user, listing, 25)
+        assert stock(listing) == Decimal("95.00")
+        set_status(as_user("fa@t.com"), oid, "Cancelled")
+>       assert order_obj(oid).status == "Cancelled" and stock(listing) == Decimal("120.00")
+E       AssertionError: assert ('Cancelled' == 'Cancelled'
+E         
+E           Cancelled and Decimal('95.00') == Decimal('120.00'))
+E        +  where Decimal('95.00') = stock(1)
+E        +  and   Decimal('120.00') = Decimal('120.00')
+
+tests/test_directfarm.py:315: AssertionError
+_________________ test_TC30_buyer_can_cancel_own_pending_only __________________
+
+as_user = <function as_user.<locals>._factory at 0x7fc825dc4ae0>, listing = 1
+
+    def test_TC30_buyer_can_cancel_own_pending_only(as_user, listing):
+        oid = make_order(as_user, listing, 25)
+        b = as_user("ba@t.com")
+        set_status(b, oid, "Cancelled")
+>       assert order_obj(oid).status == "Cancelled" and stock(listing) == Decimal("120.00")
+E       AssertionError: assert ('Pending' == 'Cancelled'
+E         
+E         - Cancelled
+E         + Pending)
+
+tests/test_directfarm.py:322: AssertionError
+_____________ test_TC31_cancelled_order_is_final_no_double_restore _____________
+
+as_user = <function as_user.<locals>._factory at 0x7fc825dc4ea0>, listing = 1
+
+    def test_TC31_cancelled_order_is_final_no_double_restore(as_user, listing):
+        oid = make_order(as_user, listing, 25)
+        f = as_user("fa@t.com")
+        set_status(f, oid, "Cancelled"); set_status(f, oid, "Cancelled")
+        set_status(f, oid, "Confirmed")
+>       assert order_obj(oid).status == "Cancelled" and stock(listing) == Decimal("120.00")
+E       AssertionError: assert ('Confirmed' == 'Cancelled'
+E         
+E         - Cancelled
+E         + Confirmed)
+
+tests/test_directfarm.py:337: AssertionError
+________________ test_TC32_cancel_reactivates_sold_out_listing _________________
+
+as_user = <function as_user.<locals>._factory at 0x7fc825dc4220>, listing = 1
+
+    def test_TC32_cancel_reactivates_sold_out_listing(as_user, listing):
+        oid = make_order(as_user, listing, 120)                   # sells out -> inactive
+        set_status(as_user("fa@t.com"), oid, "Cancelled")
+        db.session.expire_all()
+        l = ProduceListing.query.get(listing)
+>       assert l.quantity_available == Decimal("120.00") and l.is_active is True
+E       AssertionError: assert (Decimal('0.00') == Decimal('120.00'))
+E        +  where Decimal('0.00') = <ProduceListing 1>.quantity_available
+E        +  and   Decimal('120.00') = Decimal('120.00')
+
+tests/test_directfarm.py:345: AssertionError
+_________________ test_TC39_concurrent_orders_cannot_oversell __________________
+
+app = <Flask 'app'>, listing = 1
+
+    def test_TC39_concurrent_orders_cannot_oversell(app, listing):
+        """Two buyers race for the last 100 kg (2 x 100 > 120 available)."""
+        results, barrier = [], threading.Barrier(2)
+    
+        def worker(email):
+            with app.app_context():
+                c = app.test_client()
+                login(c, email)
+                barrier.wait()
+                results.append(place(c, listing, 100).status_code)
+                db.session.remove()
+    
+        wins = 0
+        for _ in range(10):                                         # repeat to expose races
+            with app.app_context():
+                l = ProduceListing.query.get(listing)
+                l.quantity_available, l.is_active = 120, True
+                Order.query.delete(); db.session.commit()
+            results.clear()
+            t = [threading.Thread(target=worker, args=(e,)) for e in ("ba@t.com", "bb@t.com")]
+            [x.start() for x in t]; [x.join() for x in t]
+            with app.app_context():
+                n = Order.query.count()
+                left = ProduceListing.query.get(listing).quantity_available
+>           assert n == 1, f"{n} orders accepted for 120 kg stock"
+E           AssertionError: 2 orders accepted for 120 kg stock
+E           assert 2 == 1
+
+tests/test_directfarm.py:424: AssertionError
+_______________________ test_TC40_schema_sql_matches_orm _______________________
+
+app = <Flask 'app'>
+
+    def test_TC40_schema_sql_matches_orm(app):
+        """The hand-written schema.sql must create exactly the tables/columns the ORM expects."""
+        import os, re
+        from sqlalchemy import create_engine, text
+        base = os.path.join(os.path.dirname(__file__), "..", "schema.sql")
+        sql = open(base, encoding="utf-8").read().replace("farmer_market_db", "fm_schema_check")
+        uri = app.config["SQLALCHEMY_DATABASE_URI"].rsplit("/", 1)[0] + "/fm_schema_check"
+        eng = create_engine(uri)
+        with eng.begin() as cx:
+            for t in ("produce_order", "produce_listing", "user", "order"):
+                cx.execute(text(f"DROP TABLE IF EXISTS `{t}`"))
+            for stmt in [s.strip() for s in re.split(r";\s*\n", re.sub(r"--.*", "", sql)) if s.strip()]:
+                if stmt.upper().startswith(("CREATE DATABASE", "USE ")):
+                    continue
+                cx.execute(text(stmt))
+        insp = inspect(eng)
+        sql_tables = set(insp.get_table_names())
+        orm_tables = set(db.metadata.tables.keys())
+>       assert sql_tables == orm_tables, f"schema.sql {sql_tables} != ORM {orm_tables}"
+E       AssertionError: schema.sql {'user', 'produce_listing', 'produce_order'} != ORM {'user', 'produce_listing', 'order'}
+E       assert {'produce_lis...rder', 'user'} == {'order', 'pr...ting', 'user'}
+E         
+E         Extra items in the left set:
+E         'produce_order'
+E         Extra items in the right set:
+E         'order'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_directfarm.py:449: AssertionError
+__________________ test_TC41_overlong_input_rejected_not_500 ___________________
+
+self = <sqlalchemy.engine.base.Connection object at 0x7fc8273eb3b0>
+dialect = <sqlalchemy.dialects.mysql.pymysql.MySQLDialect_pymysql object at 0x7fc8284923f0>
+context = <sqlalchemy.dialects.mysql.mysqldb.MySQLExecutionContext_mysqldb object at 0x7fc8273e9850>
+statement = <sqlalchemy.dialects.mysql.mysqldb.MySQLCompiler_mysqldb object at 0x7fc827455dc0>
+parameters = [{'name': 'NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN', 'em...9d1ff368df8777aea4a27a90e09cd79d869f49b70ee35ff508f2d2e56d9389cd304bf454d3114459c202978fe495d', 'role': 'farmer', ...}]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Unpack[TupleAny]]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        evt_handled: bool = False
+        try:
+            if self._has_events or self.engine._has_events:
+                for fn in self.dispatch.before_cursor_execute:
+                    str_statement, effective_parameters = fn(
+                        self,
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                        context.executemany,
+                    )
+    
+            if self._echo:
+                self._log_info(str_statement)
+    
+                stats = context._get_cache_stats()
+    
+                self._log_parameters(
+                    effective_parameters, stats, ismulti=context.executemany
+                )
+    
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:153: in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:322: in _query
+    conn.query(q)
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:563: in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:825: in _read_query_result
+    result.read()
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:1199: in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:775: in _read_packet
+    packet.raise_for_error()
+/usr/local/lib/python3.12/dist-packages/pymysql/protocol.py:219: in raise_for_error
+    err.raise_mysql_exception(self._data)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = b"\xff~\x05#22001Data too long for column 'name' at row 1"
+
+    def raise_mysql_exception(data):
+        errno = struct.unpack("<h", data[1:3])[0]
+        # https://dev.mysql.com/doc/dev/mysql-server/latest/page_protocol_basic_err_packet.html
+        # Error packet has optional sqlstate that is 5 bytes and starts with '#'.
+        if data[3] == 0x23:  # '#'
+            # sqlstate = data[4:9].decode()
+            # TODO: Append (sqlstate) in the error message. This will be come in next minor release.
+            errval = data[9:].decode("utf-8", "replace")
+        else:
+            errval = data[3:].decode("utf-8", "replace")
+        errorclass = error_map.get(errno)
+        if errorclass is None:
+            errorclass = InternalError if errno < 1000 else OperationalError
+>       raise errorclass(errno, errval)
+E       pymysql.err.DataError: (1406, "Data too long for column 'name' at row 1")
+
+/usr/local/lib/python3.12/dist-packages/pymysql/err.py:150: DataError
+
+The above exception was the direct cause of the following exception:
+
+client = <IsolatedClient <Flask 'app'>>
+as_user = <function as_user.<locals>._factory at 0x7fc825dc4720>
+
+    def test_TC41_overlong_input_rejected_not_500(client, as_user):
+>       r = reg(client, name="N" * 101)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_directfarm.py:461: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_directfarm.py:18: in reg
+    return client.post("/register", data=data, follow_redirects=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:1167: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:33: in open
+    return super().open(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/testing.py:235: in open
+    response = super().open(
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:1116: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:988: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/werkzeug/test.py:1264: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:1498: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:1476: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:1473: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:882: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:880: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flask/app.py:865: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app.py:59: in register
+    db.session.commit()
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/scoping.py:611: in commit
+    return self._proxied.commit()
+           ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:2177: in commit
+    trans.commit(_to_root=True)
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>:2: in commit
+    return target(fn, self, _to_root=_to_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:1412: in commit
+    self._prepare_impl()
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>:2: in _prepare_impl
+    return target(fn, self)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:1386: in _prepare_impl
+    self.session.flush()
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:4769: in _flush
+    with util.safe_reraise():
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/session.py:4730: in _flush
+    flush_context.execute()
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/unitofwork.py:467: in execute
+    rec.execute(self)
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/unitofwork.py:643: in execute
+    util.preloaded.orm_persistence._save_obj(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/persistence.py:92: in _save_obj
+    _emit_insert_statements(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/orm/persistence.py:1250: in _emit_insert_statements
+    result = connection.execute(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1494: in execute
+    return meth(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/sql/elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+/usr/local/lib/python3.12/dist-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:153: in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/cursors.py:322: in _query
+    conn.query(q)
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:563: in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:825: in _read_query_result
+    result.read()
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:1199: in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/pymysql/connections.py:775: in _read_packet
+    packet.raise_for_error()
+/usr/local/lib/python3.12/dist-packages/pymysql/protocol.py:219: in raise_for_error
+    err.raise_mysql_exception(self._data)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = b"\xff~\x05#22001Data too long for column 'name' at row 1"
+
+    def raise_mysql_exception(data):
+        errno = struct.unpack("<h", data[1:3])[0]
+        # https://dev.mysql.com/doc/dev/mysql-server/latest/page_protocol_basic_err_packet.html
+        # Error packet has optional sqlstate that is 5 bytes and starts with '#'.
+        if data[3] == 0x23:  # '#'
+            # sqlstate = data[4:9].decode()
+            # TODO: Append (sqlstate) in the error message. This will be come in next minor release.
+            errval = data[9:].decode("utf-8", "replace")
+        else:
+            errval = data[3:].decode("utf-8", "replace")
+        errorclass = error_map.get(errno)
+        if errorclass is None:
+            errorclass = InternalError if errno < 1000 else OperationalError
+>       raise errorclass(errno, errval)
+E       sqlalchemy.exc.DataError: (pymysql.err.DataError) (1406, "Data too long for column 'name' at row 1")
+E       [SQL: INSERT INTO user (name, email, password_hash, `role`, phone, locality, created_at) VALUES (%(name)s, %(email)s, %(password_hash)s, %(role)s, %(phone)s, %(locality)s, %(created_at)s)]
+E       [parameters: {'name': 'NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN', 'email': 'new@t.com', 'password_hash': 'scrypt:32768:8:1$H5oDQP5COLfPdSQC$664fa1c52307420e96e255bb20d91e44cab9d1ff368df8777aea4a27a90e09cd79d869f49b70ee35ff508f2d2e56d9389cd304bf454d3114459c202978fe495d', 'role': 'farmer', 'phone': '9876543210', 'locality': 'Dadri', 'created_at': datetime.datetime(2026, 12, 15, 8, 21, 32, 350903)}]
+E       (Background on this error at: https://sqlalche.me/e/21/9h9h)
+
+/usr/local/lib/python3.12/dist-packages/pymysql/err.py:150: DataError
+=========================== short test summary info ============================
+FAILED tests/test_directfarm.py::test_TC03_register_missing_required_field[locality]
+FAILED tests/test_directfarm.py::test_TC14_invalid_listing_rejected[bad0] - A...
+FAILED tests/test_directfarm.py::test_TC14_invalid_listing_rejected[bad1] - A...
+FAILED tests/test_directfarm.py::test_TC14_invalid_listing_rejected[bad2] - A...
+FAILED tests/test_directfarm.py::test_TC14_invalid_listing_rejected[bad4] - s...
+FAILED tests/test_directfarm.py::test_TC14_invalid_listing_rejected[bad5] - s...
+FAILED tests/test_directfarm.py::test_TC14_invalid_listing_rejected[bad8] - s...
+FAILED tests/test_directfarm.py::test_TC16_edit_listing_negative_rejected - A...
+FAILED tests/test_directfarm.py::test_TC24_invalid_quantity_rejected[nan] - s...
+FAILED tests/test_directfarm.py::test_TC25_cannot_order_inactive_listing - as...
+FAILED tests/test_directfarm.py::test_TC26_order_total_rejected_if_overflows_column
+FAILED tests/test_directfarm.py::test_TC28_invalid_transitions_blocked[path0]
+FAILED tests/test_directfarm.py::test_TC28_invalid_transitions_blocked[path1]
+FAILED tests/test_directfarm.py::test_TC28_invalid_transitions_blocked[path2]
+FAILED tests/test_directfarm.py::test_TC28_invalid_transitions_blocked[path3]
+FAILED tests/test_directfarm.py::test_TC29_farmer_cancel_restores_stock - Ass...
+FAILED tests/test_directfarm.py::test_TC30_buyer_can_cancel_own_pending_only
+FAILED tests/test_directfarm.py::test_TC31_cancelled_order_is_final_no_double_restore
+FAILED tests/test_directfarm.py::test_TC32_cancel_reactivates_sold_out_listing
+FAILED tests/test_directfarm.py::test_TC39_concurrent_orders_cannot_oversell
+FAILED tests/test_directfarm.py::test_TC40_schema_sql_matches_orm - Assertion...
+FAILED tests/test_directfarm.py::test_TC41_overlong_input_rejected_not_500 - ...
+======================== 22 failed, 43 passed in 40.99s ========================

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="card form-card">
+    <h2>Login</h2>
+    <form method="POST">
+        <label>Email</label>
+       <input type="email" name="email" required autocomplete="email" autocapitalize="none" spellcheck="false">
+        <label>Password</label>
+        <input type="password" name="password" required>
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+    <p class="muted">No account? <a href="{{ url_for('register') }}">Register</a> · <a href="{{ url_for('forgot_password') }}">Forgot Password?</a></p>
+    <p class="muted small">
+        Demo logins — Farmer: farmer@farmmarket.com / farmer123 ·
+        Buyer: buyer@farmmarket.com / buyer123 ·
+    </p>
+</div>
+{% endblock %}

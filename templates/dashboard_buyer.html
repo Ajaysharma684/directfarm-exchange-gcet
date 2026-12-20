@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Buyer Dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Welcome, {{ current_user.name }}</h2>
+    <a href="{{ url_for('listing_browse') }}" class="btn btn-primary">Browse Produce</a>
+</div>
+
+<h3>Fresh Listings</h3>
+{% if recent_listings %}
+<div class="listing-grid">
+    {% for l in recent_listings %}
+    <div class="listing-card">
+        <h4>{{ l.crop_name }} <span class="muted">({{ l.category }})</span></h4>
+        <p>₹{{ l.price_per_unit }} / {{ l.unit }} · {{ l.quantity_available }} {{ l.unit }} available</p>
+        <p class="muted">📍 {{ l.locality }} · by {{ l.farmer.name }}</p>
+        <a href="{{ url_for('listing_detail', listing_id=l.id) }}" class="btn btn-primary btn-sm">View / Order</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="muted">No listings available right now.</p>
+{% endif %}
+
+<h3>Your Recent Orders</h3>
+{% if my_orders %}
+<table class="data-table">
+    <tr><th>Order</th><th>Crop</th><th>Qty</th><th>Total</th><th>Status</th><th></th></tr>
+    {% for o in my_orders %}
+    <tr>
+        <td>#{{ o.id }}</td>
+        <td>{{ o.listing.crop_name }}</td>
+        <td>{{ o.quantity_ordered }} {{ o.listing.unit }}</td>
+        <td>₹{{ o.total_price }}</td>
+        <td><span class="badge badge-{{ o.status|lower }}">{{ o.status }}</span></td>
+        <td><a href="{{ url_for('order_detail', order_id=o.id) }}">View</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p class="muted">You haven't placed any orders yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Order #{{ order.id }}</h2>
+    <p><strong>Crop:</strong> {{ listing.crop_name }} ({{ listing.category }})</p>
+    <p><strong>Buyer:</strong> {{ order.buyer.name }} ({{ order.buyer.phone or 'no phone listed' }})</p>
+    <p><strong>Farmer:</strong> {{ listing.farmer.name }}</p>
+    <p><strong>Quantity:</strong> {{ order.quantity_ordered }} {{ listing.unit }}</p>
+    <p><strong>Total Price:</strong> ₹{{ order.total_price }}</p>
+    <p><strong>Status:</strong> <span class="badge badge-{{ order.status|lower }}">{{ order.status }}</span></p>
+    <p><strong>Order Date:</strong> {{ order.order_date.strftime('%d %b %Y, %I:%M %p') }}</p>
+</div>
+
+{% if next_statuses %}
+<div class="card form-card">
+    <h3>Update Order Status</h3>
+    <form method="POST">
+        <label>Move this order to</label>
+        <select name="status" required>
+            {% for s in next_statuses %}
+            <option value="{{ s }}">{{ s }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">Update</button>
+    </form>
+</div>
+{% else %}
+<p class="muted">No status change is available to you for this order at its current stage.</p>
+{% endif %}
+{% endblock %}

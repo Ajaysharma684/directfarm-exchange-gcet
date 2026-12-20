@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Admin Analytics{% endblock %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<div class="stat-grid">
+    <div class="stat-card"><div class="stat-number">{{ total_listings }}</div><div class="stat-label">Total Listings</div></div>
+    <div class="stat-card"><div class="stat-number">{{ total_orders }}</div><div class="stat-label">Total Orders</div></div>
+    <div class="stat-card"><div class="stat-number">₹{{ total_revenue }}</div><div class="stat-label">Revenue (Confirmed+)</div></div>
+    <div class="stat-card"><div class="stat-number">{{ status_counts.get('Pending', 0) }}</div><div class="stat-label">Pending Orders</div></div>
+</div>
+
+<h3>Listings by Category</h3>
+<table class="data-table">
+    <tr><th>Category</th><th>Count</th></tr>
+    {% for cat in categories %}
+    <tr><td>{{ cat }}</td><td>{{ category_counts.get(cat, 0) }}</td></tr>
+    {% endfor %}
+</table>
+
+<h3>Orders by Status</h3>
+<table class="data-table">
+    <tr><th>Status</th><th>Count</th></tr>
+    {% for s in statuses %}
+    <tr><td>{{ s }}</td><td>{{ status_counts.get(s, 0) }}</td></tr>
+    {% endfor %}
+</table>
+
+<p><a href="{{ url_for('order_list') }}" class="btn btn-primary">View All Orders</a></p>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="card form-card">
+    <h2>Register</h2>
+    <form method="POST">
+        <label>I am a</label>
+        <select name="role" required>
+            <option value="">-- Select --</option>
+            <option value="farmer">Farmer (selling produce)</option>
+            <option value="buyer">Buyer (shopkeeper / vendor / consumer)</option>
+        </select>
+
+        <label>Full Name</label>
+        <input type="text" name="name" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required maxlength="120" pattern="[a-z0-9._%+\-]+@[a-z0-9\-]+(\.[a-z0-9\-]+)*\.[a-z]{2,}" title="Use lowercase letters only, for example name@example.com" autocomplete="email" autocapitalize="none" spellcheck="false" oninput="var bad = /[A-Z]/.test(this.value); document.getElementById('emailMsg').textContent = bad ? 'Capital letters are not allowed in the email. Use lowercase only.' : ''; this.setCustomValidity(bad ? 'Use lowercase letters only' : '')">
+        <small id="emailMsg" style="color:#8c1c1c; display:block; margin-top:4px;"></small>
+        
+        <label>Phone</label>
+        <input type="tel" name="phone" placeholder="10-digit mobile number" required inputmode="numeric" maxlength="10" minlength="10" pattern="[0-9]{10}" title="Enter exactly 10 digits (numbers only)" autocomplete="tel-national" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+
+        <label>Locality</label>
+        <input type="text" name="locality" placeholder="e.g. Sector 12, Ludhiana" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+    <p class="muted">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+</div>
+{% endblock %}

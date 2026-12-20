@@ -1,0 +1,25 @@
+2026-12-20 14:16:26,501 | INFO | LOGIN_FAILED | actor=anonymous | ip=127.0.0.1 | email=sharma.ajay08057@gmail.com
+2026-12-20 14:16:41,894 | INFO | LOGIN_FAILED | actor=anonymous | ip=127.0.0.1 | email=sharma.ajay08057@gmail.com
+2026-12-20 14:17:36,328 | INFO | LOGIN_FAILED | actor=anonymous | ip=127.0.0.1 | email=sharma.ajay08057@gmail.com
+2026-12-20 14:17:46,503 | INFO | LOGIN_FAILED | actor=anonymous | ip=127.0.0.1 | email=sharma.ajay08057@gmail.com
+2026-12-20 14:17:56,302 | INFO | LOGIN_FAILED | actor=anonymous | ip=127.0.0.1 | email=sharma.ajay08057@gmail.com
+2026-12-20 14:18:59,410 | INFO | LOGIN_FAILED | actor=anonymous | ip=127.0.0.1 | email=sharma.ajay08057@gmail.com
+2026-12-20 14:19:10,093 | INFO | LOGIN_FAILED | actor=anonymous | ip=127.0.0.1 | email=sharma.ajay08057@gmail.com
+2026-12-20 14:28:46,071 | INFO | LOGIN_SUCCESS | actor=sharma.ajay08057@gmail.com(admin) | ip=127.0.0.1 | email=sharma.ajay08057@gmail.com
+2026-12-20 14:28:51,824 | INFO | LOGOUT | actor=sharma.ajay08057@gmail.com(admin) | ip=127.0.0.1 | 
+2026-12-20 14:29:58,470 | INFO | LOGIN_SUCCESS | actor=sharma.ajay08057@gmail.com(admin) | ip=127.0.0.1 | email=sharma.ajay08057@gmail.com
+2026-12-20 14:30:55,434 | INFO | LOGOUT | actor=sharma.ajay08057@gmail.com(admin) | ip=127.0.0.1 | 
+2026-12-20 14:31:28,541 | INFO | LOGIN_SUCCESS | actor=farmer@farmmarket.com(farmer) | ip=127.0.0.1 | email=farmer@farmmarket.com
+2026-12-20 14:31:52,431 | INFO | LOGOUT | actor=farmer@farmmarket.com(farmer) | ip=127.0.0.1 | 
+2026-12-20 14:35:44,131 | INFO | LOGIN_SUCCESS | actor=buyer@farmmarket.com(buyer) | ip=127.0.0.1 | email=buyer@farmmarket.com
+2026-12-20 14:42:02,195 | INFO | LOGOUT | actor=buyer@farmmarket.com(buyer) | ip=127.0.0.1 | 
+2026-12-20 14:48:15,903 | INFO | LOGIN_SUCCESS | actor=farmer@farmmarket.com(farmer) | ip=127.0.0.1 | email=farmer@farmmarket.com
+2026-12-20 14:48:55,451 | INFO | LOGOUT | actor=farmer@farmmarket.com(farmer) | ip=127.0.0.1 | 
+2026-12-20 14:49:11,451 | INFO | LOGIN_SUCCESS | actor=buyer@farmmarket.com(buyer) | ip=127.0.0.1 | email=buyer@farmmarket.com
+2026-12-20 14:51:11,192 | INFO | LOGOUT | actor=buyer@farmmarket.com(buyer) | ip=127.0.0.1 | 
+2026-12-20 14:51:44,259 | INFO | LOGIN_FAILED | actor=anonymous | ip=127.0.0.1 | email=armer@farmmarket.com
+2026-12-20 14:52:04,278 | INFO | LOGIN_FAILED | actor=anonymous | ip=127.0.0.1 | email=farmer@farmmarket.com
+2026-12-20 14:52:26,069 | INFO | LOGIN_SUCCESS | actor=farmer@farmmarket.com(farmer) | ip=127.0.0.1 | email=farmer@farmmarket.com
+2026-12-20 14:52:53,258 | INFO | LOGOUT | actor=farmer@farmmarket.com(farmer) | ip=127.0.0.1 | 
+2026-12-20 14:53:07,401 | INFO | LOGIN_SUCCESS | actor=sharma.ajay08057@gmail.com(admin) | ip=127.0.0.1 | email=sharma.ajay08057@gmail.com
+2026-12-20 14:53:14,963 | INFO | ORDERS_CSV_EXPORTED | actor=sharma.ajay08057@gmail.com(admin) | ip=127.0.0.1 | rows=3

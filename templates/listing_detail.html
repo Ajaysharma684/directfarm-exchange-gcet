@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ listing.crop_name }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>{{ listing.crop_name }} <span class="muted">({{ listing.category }})</span></h2>
+    <p><strong>Price:</strong> ₹{{ listing.price_per_unit }} / {{ listing.unit }}</p>
+    <p><strong>Available:</strong> {{ listing.quantity_available }} {{ listing.unit }}</p>
+    <p><strong>Locality:</strong> 📍 {{ listing.locality }}</p>
+    <p><strong>Farmer:</strong> {{ listing.farmer.name }} ({{ listing.farmer.phone or 'no phone listed' }})</p>
+    <p><strong>Status:</strong> <span class="badge badge-{{ 'resolved' if listing.is_active else 'pending' }}">{{ 'Active' if listing.is_active else 'Inactive' }}</span></p>
+</div>
+
+{% if current_user.role == 'buyer' and listing.is_active %}
+<div class="card form-card">
+    <h3>Place an Order</h3>
+    <form method="POST">
+        <label>Quantity ({{ listing.unit }})</label>
+        <input type="number" step="0.01" name="quantity" max="{{ listing.quantity_available }}" required>
+        <button type="submit" class="btn btn-primary">Place Order</button>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

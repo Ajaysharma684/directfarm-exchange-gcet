@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Browse Produce{% endblock %}
+{% block content %}
+<h2>Browse Produce</h2>
+
+<form method="GET" class="filter-bar">
+    <select name="category" onchange="this.form.submit()">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+        <option value="{{ cat }}" {% if category_filter == cat %}selected{% endif %}>{{ cat }}</option>
+        {% endfor %}
+    </select>
+    <input type="text" name="locality" placeholder="Filter by locality" value="{{ locality_filter }}">
+    <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+</form>
+
+{% if listings %}
+<div class="listing-grid">
+    {% for l in listings %}
+    <div class="listing-card">
+        <h4>{{ l.crop_name }} <span class="muted">({{ l.category }})</span></h4>
+        <p>₹{{ l.price_per_unit }} / {{ l.unit }} · {{ l.quantity_available }} {{ l.unit }} available</p>
+        <p class="muted">📍 {{ l.locality }} · by {{ l.farmer.name }}</p>
+        <a href="{{ url_for('listing_detail', listing_id=l.id) }}" class="btn btn-primary btn-sm">View / Order</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="muted">No listings match your filters.</p>
+{% endif %}
+{% endblock %}
